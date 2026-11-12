@@ -2,26 +2,29 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="25sp"
     android:background="#789"
-    >
+    android:padding="25sp"
+    android:layout_marginBottom="4dp">
+
     <ImageView
+        android:id="@+id/iv_icon"
         android:layout_width="70dp"
         android:layout_height="70dp"
         android:scaleType="centerCrop"
-        android:src="@drawable/img"/>
-    <TextView
+        android:src="@drawable/img" />
 
-        android:text="name"
-        android:layout_gravity="center"
-        android:textSize="20sp"
-        android:layout_height="wrap_content"
+    <TextView
+        android:id="@+id/tv_name"
         android:layout_width="wrap_content"
-        />
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="name"
+        android:textSize="20sp" />
 
     <CheckBox
-        android:layout_gravity="right|center_vertical"
-        android:checked="true"
+        android:id="@+id/ck_select"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_gravity="right|center_vertical"
+        android:checked="true" />
 </FrameLayout>

@@ -2,7 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:id="@+id/main">
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -27,22 +28,26 @@
             android:layout_height="wrap_content"
             android:padding="16dp">
             <EditText
+                android:id="@+id/ed_username"
                 android:hint="Username"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"/>
             <EditText
+                android:id="@+id/password"
                 android:hint="Password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"/>
             <Button
+                android:id="@+id/bt_login"
                 android:text="Login"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="#1C7EE2"
                 android:layout_marginBottom="16dp"/>
             <TextView
+                android:id="@+id/tv_register"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Regist"
