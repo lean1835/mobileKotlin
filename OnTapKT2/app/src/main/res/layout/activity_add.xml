@@ -1,0 +1,73 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:text="NHẬP TỪ MỚI"
+        android:textColor="#FF5722"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/ed_e"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/anhnen2"
+        android:hint="English"
+        android:textSize="30sp" />
+
+    <EditText
+        android:id="@+id/ed_v"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/anhnen2"
+        android:hint="Vietnamese"
+        android:textSize="30sp" />
+
+    <RadioGroup
+        android:id="@+id/rg_loaitu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rb_n"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="(n)" />
+
+        <RadioButton
+            android:id="@+id/rb_v"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="(v)" />
+
+        <RadioButton
+            android:id="@+id/rb_adj"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="(adj)" />
+
+        <RadioButton
+            android:id="@+id/rb_adv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="(adv)" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/bt_add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#FF5722"
+        android:text="add" />
+</LinearLayout>

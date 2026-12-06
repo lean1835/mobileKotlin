@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Background circle -->
+    <path
+        android:fillColor="#FFEBEE"
+        android:pathData="M50,0 A50,50 0 1,0 50,100 A50,50 0 1,0 50,0 Z" />
+    <!-- Stem & Leaves -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M47,55 L53,55 L53,90 L47,90 Z" />
+    <path
+        android:fillColor="#388E3C"
+        android:pathData="M50,68 C30,60 20,72 20,77 C32,80 44,75 50,68 Z" />
+    <path
+        android:fillColor="#388E3C"
+        android:pathData="M50,60 C70,52 80,64 80,69 C68,72 56,67 50,60 Z" />
+    <!-- Rose Head -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M50,18 C70,18 80,35 68,52 C52,58 36,52 32,38 C28,24 40,18 50,18 Z" />
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M50,22 C63,22 72,34 62,46 C48,50 38,44 36,34 C34,26 42,22 50,22 Z" />
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M50,26 C58,26 64,33 58,41 C48,44 42,39 40,32 C38,28 44,26 50,26 Z" />
+    <path
+        android:fillColor="#FF5252"
+        android:pathData="M50,30 C54,30 57,34 54,38 C49,40 46,37 45,33 C44,31 47,30 50,30 Z" />
+</vector>

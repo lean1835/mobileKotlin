@@ -1,5 +1,6 @@
 package com.example.kiemtra1
 
+import android.content.ContentValues
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -18,36 +19,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rcvProducts: RecyclerView
     private lateinit var productAdapter: ProductAdapter
 
-    // Danh sách sản phẩm mẫu (có sẵn ít nhất 3 thành phần theo yêu cầu hình 03)
-    private val productList = mutableListOf(
-        Product(
-            id = 1,
-            name = "Sofa Thông Minh",
-            description = "Sofa gọn gàng, dễ dàng biến thành giường ngủ",
-            feature = "Chống thấm, dễ vệ sinh, thiết kế sang trọng.",
-            price = 12500000.0,
-            unit = "Chiếc",
-            imageResId = R.drawable.ic_sofa
-        ),
-        Product(
-            id = 2,
-            name = "Sofa Da Cao Cấp",
-            description = "Sản phẩm này có thiết kế hiện đại, phù hợp với mọi không gian.",
-            feature = "Bọc da tự nhiên, chân kim loại mạ vàng sang trọng.",
-            price = 25000000.0,
-            unit = "Chiếc",
-            imageResId = R.drawable.ic_sofa
-        ),
-        Product(
-            id = 3,
-            name = "Sofa Nỉ Bọc Đệm",
-            description = "Sofa êm ái, màu sắc trẻ trung tươi sáng",
-            feature = "Đệm mút cao cấp, vải nỉ thoáng khí không bám bụi.",
-            price = 8500000.0,
-            unit = "Chiếc",
-            imageResId = R.drawable.ic_sofa
-        )
-    )
+    private val productList = mutableListOf<Product>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,6 +31,9 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        // Tạo đối tượng làm việc với CSDL và lấy dữ liệu sản phẩm từ SQLite (tuân thủ style repo day1)
+        loadDataFromDatabase()
 
         // Ánh xạ RecyclerView
         rcvProducts = findViewById(R.id.rcvProducts)
@@ -80,6 +55,37 @@ class MainActivity : AppCompatActivity() {
         )
 
         rcvProducts.adapter = productAdapter
+    }
+
+    /**
+     * Lấy dữ liệu sản phẩm từ SQLite Database (tuân thủ style repo day1)
+     */
+    private fun loadDataFromDatabase() {
+        productList.clear()
+        val myDatabase = MyDatabase(this, "ProductDB", 1)
+        val db = myDatabase.readableDatabase
+        val cursor = db.rawQuery("SELECT * FROM Product", null)
+
+        while (cursor.moveToNext()) {
+            val id = cursor.getInt(0)
+            val name = cursor.getString(1)
+            val description = cursor.getString(2)
+            val feature = cursor.getString(3)
+            val price = cursor.getDouble(4)
+            val unit = cursor.getString(5)
+            val imageResId = cursor.getInt(6)
+
+            val item = Product(id, name, description, feature, price, unit, imageResId)
+            productList.add(item)
+        }
+        cursor.close()
+        db.close()
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        loadDataFromDatabase()
+        productAdapter.notifyDataSetChanged()
     }
 
     /**
@@ -126,15 +132,29 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // 3. Lưu những thông tin người dùng đã nhập vào thành phần đã chọn trên giao diện 01 (Câu 3 - ý 3)
-            product.name = newName
-            product.price = newPrice
-            product.description = newDescription
+            // 3. Cập nhật dữ liệu vào CSDL SQLite (tuân thủ style repo day1)
+            val myDatabase = MyDatabase(this, "ProductDB", 1)
+            val db = myDatabase.writableDatabase
+            val contentValues = ContentValues()
+            contentValues.put("name", newName)
+            contentValues.put("price", newPrice)
+            contentValues.put("description", newDescription)
 
-            // Cập nhật lại giao diện số 01
-            productAdapter.notifyItemChanged(position)
-            Toast.makeText(this, "Cập nhật sản phẩm thành công!", Toast.LENGTH_SHORT).show()
-            dialog.dismiss()
+            val k = db.update("Product", contentValues, "id = ?", arrayOf(product.id.toString()))
+            db.close()
+
+            if (k > 0) {
+                product.name = newName
+                product.price = newPrice
+                product.description = newDescription
+
+                // Cập nhật lại giao diện số 01
+                productAdapter.notifyItemChanged(position)
+                Toast.makeText(this, "Cập nhật sản phẩm thành công!", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            } else {
+                Toast.makeText(this, "Cập nhật thất bại!", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
