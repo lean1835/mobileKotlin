@@ -20,11 +20,26 @@
         android:textSize="18sp"
         android:textStyle="bold" />
 
+    <!-- Button Thêm Hoa Mới -->
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_button_blue"
+        android:text="Thêm hoa mới"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        app:backgroundTint="@null"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
+
     <!-- RecyclerView List of Flowers -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcvHoa"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingVertical="8dp" />
 

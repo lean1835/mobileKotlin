@@ -3,10 +3,13 @@ package com.example.kiemtra2
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -22,8 +25,8 @@ class DetailActivity : AppCompatActivity() {
     private lateinit var tvDetailUnit: TextView
     private lateinit var btnBack: Button
     private lateinit var btnNext: Button
-
     private lateinit var btnEdit: Button
+
     private lateinit var db: AppDatabase
     private var hoaList: List<Hoa> = ArrayList()
     private var currentIndex: Int = 0
@@ -101,24 +104,24 @@ class DetailActivity : AppCompatActivity() {
 
         btnEdit.setOnClickListener {
             val hoa = hoaList[currentIndex]
-            val edtPrice = android.widget.EditText(this).apply { setText(hoa.price.toLong().toString()) }
-            val edtName= android.widget.EditText(this).apply { setText(hoa.name) }
-            val box = android.widget.LinearLayout(this).apply {
-                orientation=android.widget.LinearLayout.VERTICAL
+            val edtPrice = EditText(this).apply { setText(hoa.price.toLong().toString()) }
+            val edtName = EditText(this).apply { setText(hoa.name) }
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
                 addView(edtName)
                 addView(edtPrice)
             }
 
-            androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Sua ten hoa")
+            AlertDialog.Builder(this)
+                .setTitle("Sửa tên hoa")
                 .setView(box)
-                .setPositiveButton("Luu"){_,_->
-                    hoa.name=edtName.text.toString()
-                    hoa.price=edtPrice.text.toString().toDoubleOrNull() ?:hoa.price
+                .setPositiveButton("Lưu") { _, _ ->
+                    hoa.name = edtName.text.toString()
+                    hoa.price = edtPrice.text.toString().toDoubleOrNull() ?: hoa.price
                     db.hoaDao().update(hoa)
                     displayHoaDetail(currentIndex)
                 }
-                .setNegativeButton("Huy",null)
+                .setNegativeButton("Hủy", null)
                 .show()
         }
     }

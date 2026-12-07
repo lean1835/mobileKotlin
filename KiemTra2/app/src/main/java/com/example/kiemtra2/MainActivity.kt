@@ -2,7 +2,13 @@ package com.example.kiemtra2
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -13,6 +19,7 @@ import androidx.room.Room
 class MainActivity : AppCompatActivity() {
 
     private lateinit var rcvHoa: RecyclerView
+    private lateinit var btnAdd: Button
     private lateinit var hoaAdapter: HoaAdapter
     private lateinit var db: AppDatabase
     private val hoaList = mutableListOf<Hoa>()
@@ -39,8 +46,9 @@ class MainActivity : AppCompatActivity() {
         // Tải danh sách hoa từ CSDL Room
         loadDataFromRoom()
 
-        // Ánh xạ RecyclerView
+        // Ánh xạ View
         rcvHoa = findViewById(R.id.rcvHoa)
+        btnAdd = findViewById(R.id.btnAdd)
         rcvHoa.layoutManager = LinearLayoutManager(this)
 
         // Khởi tạo Adapter hiển thị danh sách
@@ -54,16 +62,20 @@ class MainActivity : AppCompatActivity() {
                 }
                 startActivity(intent)
             },
-            onCheckChanged = { item, isChecked ->
+            onCheckChanged = { item, _ ->
                 // Cập nhật trạng thái checkbox vào Room DB
                 db.hoaDao().update(item)
             },
-            onItemLongClick = {item, position ->
+            onItemLongClick = { item, position ->
                 showDeleleConfirmDialog(item, position)
             }
         )
 
         rcvHoa.adapter = hoaAdapter
+
+        btnAdd.setOnClickListener {
+            showAddDialog()
+        }
     }
 
     /**
@@ -110,20 +122,70 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun showDeleleConfirmDialog(hoa: Hoa, position: Int){
-        androidx.appcompat.app.AlertDialog.Builder(this)
+    private fun showDeleleConfirmDialog(hoa: Hoa, position: Int) {
+        AlertDialog.Builder(this)
             .setTitle("Xác nhận xóa")
-            .setMessage("Bạn có cắc mốn xóa \"${hoa.name}\"?")
-            .setPositiveButton("Xóa"){_,_->
+            .setMessage("Bạn có chắc muốn xóa \"${hoa.name}\"?")
+            .setPositiveButton("Xóa") { _, _ ->
                 db.hoaDao().delete(hoa)
                 hoaList.removeAt(position)
                 hoaAdapter.notifyItemRemoved(position)
-                hoaAdapter.notifyItemRangeChanged(position,hoaList.size)
-                android.widget.Toast.makeText(this,"Đã xóa ${hoa.name}",android.widget.Toast.LENGTH_SHORT).show()
+                hoaAdapter.notifyItemRangeChanged(position, hoaList.size)
+                Toast.makeText(this, "Đã xóa ${hoa.name}", Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton("Hủy",null)
+            .setNegativeButton("Hủy", null)
             .show()
     }
+
+    private fun showAddDialog() {
+        val edtName = EditText(this).apply { hint = "Tên hoa" }
+        val edtShortDesc = EditText(this).apply { hint = "Mô tả ngắn" }
+        val edtFeature = EditText(this).apply { hint = "Đặc điểm" }
+        val edtPrice = EditText(this).apply {
+            hint = "Giá"
+            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+        }
+        val edtUnit = EditText(this).apply { hint = "Đơn vị (bó/chậu...)" }
+
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(40, 20, 40, 20)
+            addView(edtName)
+            addView(edtShortDesc)
+            addView(edtFeature)
+            addView(edtPrice)
+            addView(edtUnit)
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Thêm hoa mới")
+            .setView(box)
+            .setPositiveButton("Thêm") { _, _ ->
+                val name = edtName.text.toString().trim()
+                if (name.isEmpty()) return@setPositiveButton
+                val shortDesc = edtShortDesc.text.toString().trim()
+                val feature = edtFeature.text.toString().trim()
+                val price = edtPrice.text.toString().toDoubleOrNull() ?: 0.0
+                val unit = edtUnit.text.toString().trim().ifEmpty { "bó" }
+
+                val newHoa = Hoa(
+                    name = name,
+                    shortDescription = shortDesc,
+                    feature = feature,
+                    price = price,
+                    unit = unit,
+                    imageResId = R.drawable.ic_sunflower
+                )
+                val id = db.hoaDao().insert(newHoa).toInt()
+                newHoa.id = id
+                hoaList.add(newHoa)
+                hoaAdapter.notifyItemInserted(hoaList.size - 1)
+                Toast.makeText(this, "Đã thêm $name", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Hủy", null)
+            .show()
+    }
+
     /**
      * Nạp dữ liệu loài hoa từ CSDL Room
      */
